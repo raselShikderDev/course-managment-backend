@@ -1,5 +1,8 @@
-import { body } from 'express-validator';
+import { z } from "zod";
 
-export const enrollmentValidation = [
-  body('courseId').isInt({ min: 1 }).withMessage('Valid courseId required'),
-];
+export const enrollmentSchema = z.object({
+  courseId: z.coerce
+    .number()
+    .int("Valid courseId required")
+    .min(1, "Valid courseId required"),
+});
