@@ -14,6 +14,11 @@ import enrollmentRoutes from './modules/enrollment/route';
 
 const app = express();
 
+app.use((req, res, next) => {
+  console.log(`[${req.method}] ${req.originalUrl}`);
+  next();
+});
+
 // ── Core middleware ──────
 app.use(cors({
   origin: env.CORS_ORIGIN,
@@ -32,13 +37,13 @@ app.get('/', (_req, res) => {
   res.send("App is running");
 });
 
-// ── Health check ──
-app.get('/health', (_req, res) => {
-  res.json({ success: true, data: { status: 'ok', env: env.NODE_ENV }, message: 'Server is running' });
-});
+// // ── Health check ──
+// app.get('/health', (_req, res) => {
+//   res.json({ success: true, data: { status: 'ok', env: env.NODE_ENV }, message: 'Server is running' });
+// });
 
 // ── API Routes ──
-app.use('/api/v1/auth', authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/user', userRoutes);        // alias expected by frontend
 app.use('/api/v1/courses', courseRoutes);

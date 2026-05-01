@@ -1,14 +1,26 @@
-import { body } from 'express-validator';
+import { z } from "zod";
 
-export const registerValidation = [
-  body('name').trim().notEmpty().withMessage('Name is required'),
-  body('email').isEmail().withMessage('Valid email is required').normalizeEmail(),
-  body('password')
-    .isLength({ min: 6 })
-    .withMessage('Password must be at least 6 characters'),
-];
+export const registerSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Name is required"),
 
-export const loginValidation = [
-  body('email').isEmail().withMessage('Valid email is required').normalizeEmail(),
-  body('password').notEmpty().withMessage('Password is required'),
-];
+  email: z.email("Valid email is required"),
+
+  password: z
+    .string()
+    .min(6, "Password must be at least 6 characters"),
+});
+
+
+
+
+
+export const loginSchema = z.object({
+  email: z.email("Valid email is required"),
+
+  password: z
+    .string()
+    .min(1, "Password is required"),
+});
