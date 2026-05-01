@@ -2,23 +2,31 @@ import { Response } from 'express';
 
 export const sendSuccess = (
   res: Response,
-  data: unknown = null,
-  message = 'Success',
+  data: unknown,
+  message = 'Request successful',
   statusCode = 200
 ) => {
-  return res.status(statusCode).json({ success: true, data, message });
+  return res.status(statusCode).json({
+    success: true,
+    message,
+    data,
+  });
 };
 
 export const sendError = (
   res: Response,
   message = 'Something went wrong',
   statusCode = 500,
-  errors: unknown = null
+  details?: unknown
 ) => {
-  return res.status(statusCode).json({
+  const response: Record<string, unknown> = {
     success: false,
-    data: null,
     message,
-    ...(errors ? { errors } : {}),
-  });
+  };
+
+  if (details !== undefined) {
+    response.details = details;
+  }
+
+  return res.status(statusCode).json(response);
 };

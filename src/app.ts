@@ -2,7 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import { env } from './config/env';
-import { errorHandler, notFound } from './middleware/errorHandler';
+import { errorHandler } from './middleware/errorHandler';
+import { notFound } from './middleware/notFound';
 
 // Routes
 import authRoutes from './modules/auth/route';
@@ -37,12 +38,12 @@ app.get('/health', (_req, res) => {
 });
 
 // ── API Routes ──
-app.use('/api/auth', authRoutes);
-app.use('/api/users', userRoutes);
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/user', userRoutes);        // alias expected by frontend
-app.use('/api/courses', courseRoutes);
-app.use('/api/categories', categoryRoutes);
-app.use('/api/enrollments', enrollmentRoutes);
+app.use('/api/v1/courses', courseRoutes);
+app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/enrollments', enrollmentRoutes);
 
 // ── 404 + Error handler ──
 app.use(notFound);
